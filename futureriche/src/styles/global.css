@@ -1,0 +1,65 @@
+:root{
+    --gap-head-div: 1%;
+    --title-number: 6;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #1E1E2E; /* Bleu nuit */
+}
+
+#head-div {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--gap-head-div);
+    margin: 15px;
+    border-radius: 10px;
+    background: #2E2E3F; /* Gris foncé bleuté */
+}
+
+.head-title {
+    width: calc(100% / var(--title-number) - var(--gap-head-div) * 5);
+    margin: 5px;
+    padding: 10px;
+    border-radius: 20px;
+    text-align: center;
+
+    display: inline-block;
+    position: relative;
+    transition: all ease 0.2s;
+    color: #E3DCC2; /* Beige clair pour contraste */
+}
+
+.head-title::after {
+    content: "";
+    display: block;
+    height: 3px;
+    width: 100%; 
+    background: #FFD369; /* Doré pastel */
+    border-radius: 2px;
+    margin-top: 5px;
+    transition: all 0.3s ease;
+}
+
+.head-title-select {
+    color: #ffbc21; /* Doré pour mettre en avant */
+}
+
+.head-title-select::after {
+    background: #FFD369; /* Ligne dorée */
+}
+
+.head-title:hover {
+    background-color: rgba(255, 211, 105, 0.1); /* Hover doré doux */
+}
+
+#main-content {
+    width: 100vw;
+    height: 100vh;
+    padding: 3%;
+    box-sizing: border-box;
+    color: #E3DCC2; /* Texte clair */
+}

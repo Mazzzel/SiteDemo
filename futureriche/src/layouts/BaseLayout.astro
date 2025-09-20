@@ -1,0 +1,39 @@
+---
+import "../styles/global.css";
+const { title } = Astro.props;
+---
+
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header>
+      <div id="head-div">
+        <h2 class="head-title">Vitrine</h2>
+        <h2 class="head-title">Portfolio</h2>
+      </div>
+    </header>
+    <main id="main-content">
+      <slot /> <!-- Ici s'insère le contenu des pages -->
+    </main>
+    <footer>
+      <p>© 2025 - Mon entreprise</p>
+    </footer>
+  </body>
+</html>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const titles = document.querySelectorAll(".head-title");
+
+    titles.forEach((title) => {
+      title.addEventListener("click", () => {
+        titles.forEach((t) => t.classList.remove("head-title-select"));
+
+        title.classList.add("head-title-select");
+      });
+    });
+  });
+</script>
